@@ -1,0 +1,10 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { ArrowLeft, ArrowRight, CheckCircle2, LockKeyhole } from "lucide-react";
+import { courses } from "@/lib/courses";
+
+export function generateStaticParams(){return courses.map(({slug})=>({slug}));}
+export default async function CoursePage({params}:{params:{slug:string}}){
+  const course=courses.find(item=>item.slug===params.slug); if(!course) notFound();
+  return <main className="catalog-page"><Link className="back-link" href="/courses"><ArrowLeft size={16}/> All courses</Link><section className="course-hero"><p className="eyebrow">{course.level.toUpperCase()} PATH · {course.lessons} LESSONS</p><h1>{course.title}<span>.</span></h1><p>{course.description}</p><div className="course-hero-stats"><span><CheckCircle2 size={16}/> Visual explanations</span><span><CheckCircle2 size={16}/> Code practice</span><span><CheckCircle2 size={16}/> Project milestones</span></div></section><div className="roadmap-layout"><section><p className="eyebrow">COURSE ROADMAP</p><h2>Learn in small steps</h2><div className="module-list">{course.modules.map((module,i)=><Link className={`module-row ${i===0?"module-current":""}`} href={i===0&&course.slug==="python-foundations"?"/learn/variables-and-values":"#"} key={module}><span className="module-node">{i===0?<CheckCircle2 size={17}/>:String(i+1).padStart(2,"0")}</span><span className="module-copy"><strong>{module}</strong><small>{i===0?"Start here · interactive lesson":"Concept simulation · code practice"}</small></span>{i===0?<ArrowRight size={17}/>:<LockKeyhole size={15} className="lock"/>}</Link>)}</div></section><aside className="roadmap-aside"><p className="eyebrow">YOUR APPROACH</p><h3>Understand before memorizing.</h3><p className="muted">Each module starts with an idea you can interact with, then connects it to Python code and independent practice.</p><div className="mini-progress"><i style={{width:"8%"}}/></div><small>0 of {course.lessons} lessons complete</small></aside></div></main>
+}
