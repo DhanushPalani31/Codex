@@ -21,6 +21,10 @@ Open [http://localhost:3000](http://localhost:3000).
 
 The app keeps working without Supabase configuration. Account sign-in and cloud progress require the project keys and SQL migration.
 
+## AI tutor setup
+
+Set `GROQ_API_KEY` in the server environment to enable the contextual lesson tutor. Optionally set `GROQ_MODEL` to a model available to your Groq account. The key is only used by the server API route and must not use a `NEXT_PUBLIC_` prefix.
+
 ## Current product areas
 
 - Python Foundations lessons and coding practice
