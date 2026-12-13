@@ -6,5 +6,5 @@ export function generateStaticParams(){return [...dsaLessons,...problemLessons].
 export default async function CurriculumLessonPage({params}:{params:Promise<{slug:string}>}){
  const {slug}=await params;const lesson=findCurriculumLesson(slug);if(!lesson)notFound();
  const isDsa=dsaLessons.some(item=>item.slug===slug);const list=isDsa?dsaLessons:problemLessons;const index=list.findIndex(item=>item.slug===slug);
- return <CurriculumLessonClient lesson={lesson} course={isDsa?"Data Structures":"Problem Solving"} index={index} total={list.length} next={list[index+1]?.slug}/>;
+ return <CurriculumLessonClient lesson={lesson} course={isDsa?"Data Structures":"Problem Solving"} courseSlug={isDsa?"data-structures":"problem-solving"} index={index} total={list.length} next={list[index+1]?.slug}/>;
 }

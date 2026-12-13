@@ -145,3 +145,59 @@ from public.courses c join (values
  ('iterators-and-generators','Iterators and generators','Produce values on demand.',26)
 ) as v(slug,title,summary,sort_order) on c.slug='python-foundations'
 on conflict (course_id,slug) do update set title=excluded.title,summary=excluded.summary,sort_order=excluded.sort_order,is_published=true;
+
+-- Seed every DSA and problem-solving lesson so authenticated learners can sync progress.
+insert into public.lessons (course_id,slug,title,summary,sort_order,is_published)
+select c.id,v.slug,v.title,v.summary,v.sort_order,true
+from public.courses c join (values
+('data-structures','array-memory','Arrays and contiguous memory','Store a sequence in indexed slots and see why nearby items are fast to access.',1),
+ ('data-structures','array-traversal','Traverse an array','Visit each item once with a loop and keep a running result.',2),
+ ('data-structures','array-insert-delete','Insert and delete by index','Track the shifts needed to make or close a gap in an array.',3),
+ ('data-structures','dynamic-arrays','Dynamic arrays and capacity','See how spare capacity makes repeated appends efficient on average.',4),
+ ('data-structures','two-dimensional-arrays','2D arrays and grids','Map row and column coordinates to a value in a nested sequence.',5),
+ ('data-structures','array-search','Search an unsorted array','Check values one by one until you find a match or run out of items.',6),
+ ('data-structures','singly-linked-lists','Singly linked lists','Follow references from one node to the next instead of using adjacent memory.',7),
+ ('data-structures','linked-list-operations','Insert and remove linked nodes','Reconnect references to add or unlink a node.',8),
+ ('data-structures','doubly-linked-lists','Doubly linked lists','Move forward and backward by storing two references per node.',9),
+ ('data-structures','stacks','Stacks: last in, first out','Add and remove from one end to model undo, nested work, and call frames.',10),
+ ('data-structures','queues','Queues: first in, first out','Serve the earliest arrival first, like tasks waiting in a line.',11),
+ ('data-structures','deques','Deques and circular buffers','Use both ends efficiently and understand how a bounded queue wraps around.',12),
+ ('data-structures','hash-functions','Hash functions and hash tables','Turn a key into a bucket location for fast average-case lookup.',13),
+ ('data-structures','hash-collisions','Hash collisions','Resolve the case where different keys choose the same bucket.',14),
+ ('data-structures','sets-and-maps','Sets and maps','Choose between unique membership and key-to-value lookup.',15),
+ ('data-structures','recursion-stack','Recursion and the call stack','Break a problem into smaller calls and watch frames return in reverse order.',16),
+ ('data-structures','tree-terms','Tree structure and terminology','Read parent-child relationships, depth, leaves, and subtrees.',17),
+ ('data-structures','binary-trees','Binary trees and traversals','Visit each node in a deliberate order: preorder, inorder, or postorder.',18),
+ ('data-structures','binary-search-trees','Binary search tree operations','Use the ordering rule to search, insert, and remove keys.',19),
+ ('data-structures','balanced-trees','Balanced trees and rotations','Keep tree height small so operations stay efficient as values are added.',20),
+ ('data-structures','heaps-priority-queues','Heaps and priority queues','Keep the highest or lowest priority at the root for quick access.',21),
+ ('data-structures','tries','Tries and prefix search','Share character paths to find words by prefix.',22),
+ ('data-structures','graph-representations','Graphs and representations','Model relationships with nodes and edges; choose adjacency lists or matrices.',23),
+ ('data-structures','breadth-first-search','Breadth-first search','Explore a graph layer by layer with a queue.',24),
+ ('data-structures','depth-first-search','Depth-first search','Follow a branch deeply, then backtrack to explore alternatives.',25),
+ ('data-structures','shortest-paths','Shortest paths with Dijkstra','Relax nearby distances in order of the smallest known cost.',26),
+ ('data-structures','topological-sort','Topological ordering','Order dependency tasks so every prerequisite comes first.',27),
+ ('data-structures','union-find','Disjoint sets and union-find','Track connected groups with near-constant amortized find and union.',28),
+ ('data-structures','sorting-comparison','Sorting and stability','Compare sorting strategies by comparisons, memory, and stability.',29),
+ ('data-structures','binary-search','Binary search and invariants','Shrink a sorted search range by half while preserving a clear invariant.',30),
+ ('data-structures','complexity-tradeoffs','Choose a structure by its tradeoffs','Compare operation costs, memory, ordering, and expected workload.',31),
+ ('problem-solving','decompose-problem','Break a problem into parts','Turn a broad task into smaller transformations with clear responsibilities.',1),
+ ('problem-solving','constraints-and-contracts','Read constraints and define a contract','Use input limits and promised behavior to narrow the right solution.',2),
+ ('problem-solving','examples-edge-cases','Examples and edge cases','Test tiny, typical, boundary, and unusual inputs before coding deeply.',3),
+ ('problem-solving','pseudocode','Write pseudocode before implementation','Describe decisions and loops in plain steps, then translate them into Python.',4),
+ ('problem-solving','brute-force','Start with a correct brute-force solution','Build a simple baseline, then identify its repeated work and bottleneck.',5),
+ ('problem-solving','big-o','Big O and growth rates','Describe how work grows as input grows, ignoring constant factors.',6),
+ ('problem-solving','time-space-complexity','Time and space complexity','Account for both runtime work and extra memory a solution uses.',7),
+ ('problem-solving','array-scan-patterns','Array scan patterns','Use a running count, sum, minimum, or best candidate in one pass.',8),
+ ('problem-solving','linear-and-binary-search','Linear and binary search','Choose a search based on order, update frequency, and input size.',9),
+ ('problem-solving','sorting-algorithms','Sorting algorithms in practice','Compare simple quadratic sorts with faster divide-and-conquer methods.',10),
+ ('problem-solving','two-pointers','Two pointers','Move two indexes through data to avoid checking every pair.',11),
+ ('problem-solving','sliding-window','Sliding windows','Maintain a contiguous range while shifting its boundaries.',12),
+ ('problem-solving','prefix-sums','Prefix sums and range queries','Precompute cumulative totals so many range sums can be answered quickly.',13),
+ ('problem-solving','hash-counting','Hash maps for counting','Count frequencies and remember previously seen values in one pass.',14),
+ ('problem-solving','recursion-fundamentals','Recursion fundamentals','Solve a problem by reducing it to a smaller version of itself.',15),
+ ('problem-solving','backtracking','Backtracking and search trees','Explore a choice, undo it when it fails, and try the next option.',16),
+ ('problem-solving','greedy-choice','Greedy algorithms','Make a locally best choice and prove it leads to a global optimum.',17),
+ ('problem-solving','dynamic-programming','Dynamic programming and memoization','Store overlapping subproblem results instead of recomputing them.',18)
+) as v(course_slug,slug,title,summary,sort_order) on c.slug=v.course_slug
+on conflict (course_id,slug) do update set title=excluded.title,summary=excluded.summary,sort_order=excluded.sort_order,is_published=true;

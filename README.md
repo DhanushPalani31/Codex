@@ -2,7 +2,7 @@
 
 An interactive Python and data structures learning app built with Next.js, React, Monaco Editor, and Supabase.
 
-See [`LAUNCH_STATUS.md`](LAUNCH_STATUS.md) for implemented features and the remaining activation checklist.
+See [`PRD.md`](PRD.md) for product requirements and [`LAUNCH_STATUS.md`](LAUNCH_STATUS.md) for implementation status and launch activation work.
 
 ## Run locally
 
@@ -17,9 +17,9 @@ Open [http://localhost:3000](http://localhost:3000).
 
 1. Create a free Supabase project.
 2. Copy its Project URL and publishable/anon key into `.env.local` as `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` (see `.env.example`). These are public client credentials; never put a service role key in the browser or commit secrets.
-3. In Supabase Dashboard → SQL Editor, run [`supabase/schema.sql`](supabase/schema.sql). It creates the course, profile, lesson progress, project progress, and subscription tables, row-level security policies, and Python Foundations seed rows.
+3. In Supabase Dashboard → SQL Editor, run [`supabase/schema.sql`](supabase/schema.sql). It creates the course, profile, lesson progress, project progress, and subscription tables, row-level security policies, and all Python Foundations, Data Structures, and Problem Solving lesson seed rows.
 4. In Authentication → URL Configuration, set the local site URL to `http://localhost:3000` and add `http://localhost:3000/auth/callback` as a redirect URL. Add the deployed app URL and callback after deployment.
-5. To enable Google sign-in, configure the Google provider in Supabase Auth with the OAuth client ID and secret from Google Cloud Console.
+5. Email and password sign-in and password recovery are implemented. Google sign-in is postponed and is not currently part of the UI.
 
 The app keeps working without Supabase configuration. Account sign-in and cloud progress require the project keys and SQL migration.
 
@@ -41,7 +41,7 @@ The tutor API checks for an active or trialing subscription on every request. St
 - Python Foundations lessons and coding practice
 - DSA concept labs and interactive algorithm visualizations
 - Guided coding projects
-- Supabase email/Google authentication and cloud progress support
+- Supabase email/password authentication and course-aware cloud progress support
 - Twelve runnable algorithm practice problems and a saved learner portfolio
 
 ## Continuous integration
