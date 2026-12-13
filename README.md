@@ -2,6 +2,8 @@
 
 An interactive Python and data structures learning app built with Next.js, React, Monaco Editor, and Supabase.
 
+See [`LAUNCH_STATUS.md`](LAUNCH_STATUS.md) for implemented features and the remaining activation checklist.
+
 ## Run locally
 
 ```bash
