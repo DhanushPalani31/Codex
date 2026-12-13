@@ -16,7 +16,7 @@ Updated: 2026-12-13
 ## External activation still required
 
 1. **Supabase schema and access:** Applied to the free Supabase project. Six app tables and three course records are present. The app migration now includes SQL grants alongside row-level security policies; the public API read was checked after grants.
-2. **Supabase Auth local setup:** Site URL is `http://localhost:3000`, and the `/auth/callback` redirect is allowlisted for local development. Before production, add the production site URL and callback allowlist. Google sign-in still needs OAuth client credentials configured in Supabase Auth.
+2. **Email/password authentication:** Email sign-up, sign-in, forgot-password email, and password reset are implemented. Google sign-in is postponed and no longer appears in the UI. Supabase local Site URL and `/auth/callback` redirect are configured; add production URLs before launch.
 3. **Enable AI tutoring:** Set `GROQ_API_KEY` on the server. The endpoint requires a signed-in active Premium member.
 4. **Enable subscriptions:** Create a recurring Stripe price; set `STRIPE_SECRET_KEY`, `STRIPE_PRICE_ID`, `STRIPE_WEBHOOK_SECRET`, `SUPABASE_SERVICE_ROLE_KEY`, and `NEXT_PUBLIC_APP_URL`. Configure the webhook to send subscription created/updated/deleted and Checkout completion events to `/api/billing/webhook`.
 5. **Deploy and monitor:** Choose a hosting project/domain, configure production secrets and auth redirects, deploy, then add production error monitoring and analytics.

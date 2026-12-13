@@ -1,0 +1,11 @@
+"use client";
+import Link from "next/link";
+import { useState } from "react";
+import { ArrowLeft, LoaderCircle, Sparkles } from "lucide-react";
+import { createClient } from "@/lib/supabase/client";
+
+export default function ResetPasswordPage(){
+ const supabase=createClient();const [password,setPassword]=useState("");const [confirm,setConfirm]=useState("");const [busy,setBusy]=useState(false);const [message,setMessage]=useState("");const [saved,setSaved]=useState(false);
+ const submit=async(event:React.FormEvent)=>{event.preventDefault();if(password.length<8){setMessage("Choose a password with at least 8 characters.");return}if(password!==confirm){setMessage("Those passwords do not match yet.");return}if(!supabase){setMessage("Password reset is not configured yet.");return}setBusy(true);setMessage("");const{error}=await supabase.auth.updateUser({password});setBusy(false);if(error){setMessage(error.message);return}setSaved(true);setMessage("Your password has been updated. You can now sign in with it.")};
+ return <main className="auth-page"><Link href="/auth" className="back-link"><ArrowLeft size={15}/> Back to sign in</Link><section className="auth-card"><div className="auth-brand"><span className="brand-mark"><Sparkles size={17}/></span><span>CodeMotion</span></div><p className="eyebrow">ACCOUNT RECOVERY</p><h1>{saved?"Password updated.":"Choose a new password."}</h1><p className="muted">Set a new password for your CodeMotion account.</p>{!saved&&<form onSubmit={submit}><label>New password<input type="password" autoComplete="new-password" minLength={8} required value={password} onChange={event=>setPassword(event.target.value)} placeholder="At least 8 characters"/></label><label>Confirm new password<input type="password" autoComplete="new-password" minLength={8} required value={confirm} onChange={event=>setConfirm(event.target.value)} placeholder="Enter it again"/></label><button className="run-button" disabled={busy}>{busy?<LoaderCircle size={15} className="spin"/>:null}Update password</button></form>}{message&&<p className="auth-message" role="status">{message}</p>}{saved&&<Link href="/auth" className="run-button auth-return">Sign in</Link>}<p className="auth-footnote">If this page was opened without a reset link, <Link href="/auth">request another one</Link>.</p></section></main>
+}
