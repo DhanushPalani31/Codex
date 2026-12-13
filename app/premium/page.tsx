@@ -20,8 +20,8 @@ export default function PremiumPage() {
       setMembership({ user: true, status: subscription?.status || "inactive" });
     });
     const checkout = new URLSearchParams(window.location.search).get("checkout");
-    if (checkout === "success") setNotice("Checkout completed. Your membership will activate when Stripe confirms the subscription.");
-    if (checkout === "cancelled") setNotice("Checkout cancelled. You can come back whenever you're ready.");
+    if (checkout === "success") void Promise.resolve().then(() => setNotice("Checkout completed. Your membership will activate when Stripe confirms the subscription."));
+    if (checkout === "cancelled") void Promise.resolve().then(() => setNotice("Checkout cancelled. You can come back whenever you're ready."));
   }, []);
   const billing = async (endpoint: string) => {
     setBusy(true); setError("");

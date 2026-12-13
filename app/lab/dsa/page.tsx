@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/set-state-in-effect -- synchronize external progress and reset simulation state when inputs change */
 "use client";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";

@@ -3,7 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 
 export async function POST(request: Request) {
   try {
-    const supabase = createClient();
+    const supabase = await createClient();
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) return NextResponse.json({ error: "Sign in to ask the AI tutor." }, { status: 401 });
     const { data: membership } = await supabase.from("subscriptions").select("status").eq("user_id", user.id).maybeSingle();
