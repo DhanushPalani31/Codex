@@ -40,4 +40,9 @@ The tutor API checks for an active or trialing subscription on every request. St
 - DSA concept labs and interactive algorithm visualizations
 - Guided coding projects
 - Supabase email/Google authentication and cloud progress support
+- Twelve runnable algorithm practice problems and a saved learner portfolio
+
+## Continuous integration
+
+GitHub Actions runs `npm ci`, the dependency audit, ESLint, and the production build for pushes to `main` and pull requests targeting `main`.
 
