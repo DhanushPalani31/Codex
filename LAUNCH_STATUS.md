@@ -36,4 +36,4 @@ Never prefix Groq, Stripe, webhook, or Supabase service-role secrets with `NEXT_
 - `npm run lint` — passes.
 - `npm run build` — passes.
 - `npm audit --audit-level=high` — 0 vulnerabilities.
-- Local production server — [http://localhost:3002](http://localhost:3002); homepage, authentication, all three course roadmaps, Python and DSA lessons, practice, projects, and Premium routes return HTTP 200.
+- Local production server — [http://localhost:3000](http://localhost:3000); homepage, authentication, all three course roadmaps, Python and DSA lessons, practice, projects, and Premium routes return HTTP 200.
