@@ -25,6 +25,15 @@ The app keeps working without Supabase configuration. Account sign-in and cloud 
 
 Set `GROQ_API_KEY` in the server environment to enable the contextual lesson tutor. Optionally set `GROQ_MODEL` to a model available to your Groq account. The key is only used by the server API route and must not use a `NEXT_PUBLIC_` prefix.
 
+## Premium billing setup
+
+1. Create a recurring subscription price in Stripe and set `STRIPE_PRICE_ID`, `STRIPE_SECRET_KEY`, and `NEXT_PUBLIC_APP_URL`.
+2. Configure a Stripe webhook for `/api/billing/webhook` with `customer.subscription.created`, `customer.subscription.updated`, `customer.subscription.deleted`, `checkout.session.completed`, and `checkout.session.async_payment_succeeded` events.
+3. Set the signing secret as `STRIPE_WEBHOOK_SECRET` and the Supabase service role key as `SUPABASE_SERVICE_ROLE_KEY` on the server only. The service role key bypasses row-level security and must never use a `NEXT_PUBLIC_` prefix.
+4. Run the SQL migration in the Supabase setup above so subscription entitlements have a protected table.
+
+The tutor API checks for an active or trialing subscription on every request. Stripe webhooks, rather than the browser's success redirect, control entitlements.
+
 ## Current product areas
 
 - Python Foundations lessons and coding practice

@@ -1,6 +1,16 @@
 import { NextResponse } from "next/server";
+import { createClient } from "@/lib/supabase/server";
 
 export async function POST(request: Request) {
+  try {
+    const supabase = createClient();
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) return NextResponse.json({ error: "Sign in to ask the AI tutor." }, { status: 401 });
+    const { data: membership } = await supabase.from("subscriptions").select("status").eq("user_id", user.id).maybeSingle();
+    if (membership?.status !== "active" && membership?.status !== "trialing") return NextResponse.json({ error: "AI tutoring is a Premium feature. View plans to continue." , premiumRequired: true }, { status: 402 });
+  } catch {
+    return NextResponse.json({ error: "Account services are not configured yet." }, { status: 503 });
+  }
   const key = process.env.GROQ_API_KEY;
   if (!key) return NextResponse.json({ error: "The AI tutor is not configured yet. Add GROQ_API_KEY to the server environment." }, { status: 503 });
 
