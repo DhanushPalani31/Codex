@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Bell, BookOpen, ChevronRight, Code2, Flame, Gauge, Home, Layers3, LockKeyhole, Play, Search, Settings, Sparkles, Trophy, UserRound } from "lucide-react";
 
 const courses = [
-  { title: "Python Foundations", level: "Beginner", progress: 68, lessons: "24 lessons", tone: "purple", icon: Code2 },
+  { title: "Python Foundations", level: "Beginner", progress: 68, lessons: "26 lessons", tone: "purple", icon: Code2 },
   { title: "Data Structures", level: "Intermediate", progress: 24, lessons: "31 lessons", tone: "blue", icon: Layers3 },
   { title: "Problem Solving", level: "Beginner", progress: 42, lessons: "18 lessons", tone: "peach", icon: Gauge }
 ];
@@ -19,7 +19,7 @@ export default function HomePage() {
     <aside className="sidebar">
       <div className="brand"><span className="brand-mark"><Sparkles size={18} /></span><span>CodeMotion</span></div>
       <nav className="nav-list">
-        {[{label:"Dashboard",icon:Home,href:"/"},{label:"Learn",icon:BookOpen,href:"/courses"},{label:"Practice",icon:Code2,href:"/courses/problem-solving"},{label:"Projects",icon:Layers3,href:"/projects"},{label:"Achievements",icon:Trophy,href:"/courses"}].map(({label,icon:Icon,href}) => <Link key={label} href={href} className={`nav-item ${active===label?"active":""}`} onClick={()=>setActive(label)}><Icon size={18}/>{label}</Link>)}
+        {[{label:"Dashboard",icon:Home,href:"/"},{label:"Learn",icon:BookOpen,href:"/courses"},{label:"Practice",icon:Code2,href:"/courses/problem-solving"},{label:"Projects",icon:Layers3,href:"/projects"},{label:"Account",icon:UserRound,href:"/account"}].map(({label,icon:Icon,href}) => <Link key={label} href={href} className={`nav-item ${active===label?"active":""}`} onClick={()=>setActive(label)}><Icon size={18}/>{label}</Link>)}
       </nav>
       <div className="sidebar-bottom"><button className="nav-item"><Settings size={18}/>Settings</button><div className="upgrade-card"><Sparkles size={18}/><strong>Unlock your path</strong><span>Premium simulations and projects.</span><button>Explore Premium <ChevronRight size={14}/></button></div></div>
     </aside>
@@ -43,3 +43,4 @@ export default function HomePage() {
     </section>
   </main>;
 }
+
