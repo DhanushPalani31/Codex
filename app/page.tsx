@@ -18,14 +18,14 @@ export default function HomePage() {
   return <main className="app-shell">
     <aside className="sidebar">
       <div className="brand"><span className="brand-mark"><Sparkles size={18} /></span><span>CodeMotion</span></div>
-      <nav className="nav-list">
+      <nav className="nav-list" aria-label="Main navigation">
         {[{label:"Dashboard",icon:Home,href:"/"},{label:"Learn",icon:BookOpen,href:"/courses"},{label:"Practice",icon:Code2,href:"/practice"},{label:"Projects",icon:Layers3,href:"/projects"},{label:"Account",icon:UserRound,href:"/account"}].map(({label,icon:Icon,href}) => <Link key={label} href={href} className={`nav-item ${active===label?"active":""}`} onClick={()=>setActive(label)}><Icon size={18}/>{label}</Link>)}
       </nav>
       <div className="sidebar-bottom"><button className="nav-item"><Settings size={18}/>Settings</button><div className="upgrade-card"><Sparkles size={18}/><strong>Unlock your path</strong><span>Personal AI tutoring for your course.</span><Link href="/premium">Explore Premium <ChevronRight size={14}/></Link></div></div>
     </aside>
 
     <section className="content">
-      <header className="topbar"><div className="search"><Search size={17}/><input placeholder="Search lessons, projects..." /></div><div className="top-actions"><button className="icon-button"><Bell size={18}/><i /></button><div className="profile"><div className="avatar">D</div><div><strong>Dhanush</strong><span>Level 4 learner</span></div><ChevronRight size={15}/></div></div></header>
+      <header className="topbar"><div className="search"><Search size={17}/><input aria-label="Search lessons and projects" placeholder="Search lessons, projects..." /></div><div className="top-actions"><button className="icon-button"><Bell size={18}/><i /></button><div className="profile"><div className="avatar">D</div><div><strong>Dhanush</strong><span>Level 4 learner</span></div><ChevronRight size={15}/></div></div></header>
 
       <div className="page-wrap">
         <section className="welcome-row"><div><p className="eyebrow">SUNDAY, DECEMBER 13</p><h1>Keep building, Dhanush<span>.</span></h1><p className="muted">A little practice today makes tomorrow’s problems easier.</p></div><div className="streak"><div className="streak-icon"><Flame size={21}/></div><div><strong>7 day streak</strong><span>Best: 12 days</span></div></div></section>
@@ -43,5 +43,6 @@ export default function HomePage() {
     </section>
   </main>;
 }
+
 
 
