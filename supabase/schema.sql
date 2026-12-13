@@ -101,6 +101,13 @@ create policy "Users manage their own project progress" on public.project_progre
 drop policy if exists "Users read their own subscription" on public.subscriptions;
 create policy "Users read their own subscription" on public.subscriptions for select to authenticated using (auth.uid() = user_id);
 
+-- Supabase requires SQL privileges as well as RLS policies for API access.
+grant usage on schema public to anon, authenticated;
+grant select on public.courses, public.lessons to anon, authenticated;
+grant select, insert, update on public.profiles to authenticated;
+grant select, insert, update, delete on public.lesson_progress, public.project_progress to authenticated;
+grant select on public.subscriptions to authenticated;
+
 insert into public.courses (slug,title,description,level,sort_order,is_published) values
  ('python-foundations','Python Foundations','Learn Python through interactive visual lessons and coding practice.','beginner',1,true),
  ('data-structures','Data Structures','Choose and use structures for organizing data.','intermediate',2,true),

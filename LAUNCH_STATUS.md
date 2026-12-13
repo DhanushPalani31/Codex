@@ -13,7 +13,7 @@ Updated: 2026-12-13
 
 ## External activation still required
 
-1. **Apply Supabase schema:** In Supabase Dashboard → SQL Editor, run [`supabase/schema.sql`](supabase/schema.sql). The app currently has the project URL and public key, but the expected tables are not available yet, so cloud progress and account data will not sync until this migration is applied.
+1. **Supabase schema and access:** Applied to the free Supabase project. Six app tables and three course records are present. The app migration now includes SQL grants alongside row-level security policies; the public API read was checked after grants.
 2. **Finish Supabase Auth settings:** Set the site URL and `/auth/callback` redirect URLs for localhost and the eventual production domain. Add Google OAuth client credentials in Supabase Auth if Google sign-in is wanted.
 3. **Enable AI tutoring:** Set `GROQ_API_KEY` on the server. The endpoint requires a signed-in active Premium member.
 4. **Enable subscriptions:** Create a recurring Stripe price; set `STRIPE_SECRET_KEY`, `STRIPE_PRICE_ID`, `STRIPE_WEBHOOK_SECRET`, `SUPABASE_SERVICE_ROLE_KEY`, and `NEXT_PUBLIC_APP_URL`. Configure the webhook to send subscription created/updated/deleted and Checkout completion events to `/api/billing/webhook`.
