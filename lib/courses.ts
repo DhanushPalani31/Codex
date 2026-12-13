@@ -1,5 +1,7 @@
+import { pythonLessons } from "./python-lessons";
+
 export const courses = [
-  { slug: "python-foundations", title: "Python Foundations", level: "Beginner", lessons: 24, tone: "purple", description: "Build a strong mental model of Python, from values and variables to functions and files.", modules: ["Meet Python", "Values and variables", "Numbers and operators", "Strings and formatting", "Booleans and comparisons", "Decisions", "Loops", "Lists", "Functions", "Errors and debugging"] },
+  { slug: "python-foundations", title: "Python Foundations", level: "Beginner", lessons: pythonLessons.length, tone: "purple", description: "Build a strong mental model of Python, from values and variables to functions, files, and objects.", modules: pythonLessons.map((lesson) => lesson.title) },
   { slug: "data-structures", title: "Data Structures", level: "Intermediate", lessons: 31, tone: "blue", description: "Learn how data is organized and how to choose the right structure for a problem.", modules: ["Arrays", "Linked lists", "Stacks", "Queues", "Hash tables", "Trees", "Heaps", "Tries", "Graphs", "Searching and sorting"] },
   { slug: "problem-solving", title: "Problem Solving", level: "Beginner", lessons: 18, tone: "peach", description: "Turn unfamiliar problems into small, testable steps and improve your solutions.", modules: ["Break down problems", "Pseudocode", "Complexity", "Searching", "Sorting", "Two pointers", "Sliding window", "Recursion", "Dynamic programming"] }
 ];
