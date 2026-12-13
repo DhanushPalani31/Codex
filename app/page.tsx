@@ -19,7 +19,7 @@ export default function HomePage() {
     <aside className="sidebar">
       <div className="brand"><span className="brand-mark"><Sparkles size={18} /></span><span>CodeMotion</span></div>
       <nav className="nav-list">
-        {[{label:"Dashboard",icon:Home,href:"/"},{label:"Learn",icon:BookOpen,href:"/courses"},{label:"Practice",icon:Code2,href:"/courses/problem-solving"},{label:"Projects",icon:Layers3,href:"/projects"},{label:"Account",icon:UserRound,href:"/account"}].map(({label,icon:Icon,href}) => <Link key={label} href={href} className={`nav-item ${active===label?"active":""}`} onClick={()=>setActive(label)}><Icon size={18}/>{label}</Link>)}
+        {[{label:"Dashboard",icon:Home,href:"/"},{label:"Learn",icon:BookOpen,href:"/courses"},{label:"Practice",icon:Code2,href:"/practice"},{label:"Projects",icon:Layers3,href:"/projects"},{label:"Account",icon:UserRound,href:"/account"}].map(({label,icon:Icon,href}) => <Link key={label} href={href} className={`nav-item ${active===label?"active":""}`} onClick={()=>setActive(label)}><Icon size={18}/>{label}</Link>)}
       </nav>
       <div className="sidebar-bottom"><button className="nav-item"><Settings size={18}/>Settings</button><div className="upgrade-card"><Sparkles size={18}/><strong>Unlock your path</strong><span>Personal AI tutoring for your course.</span><Link href="/premium">Explore Premium <ChevronRight size={14}/></Link></div></div>
     </aside>
@@ -43,4 +43,5 @@ export default function HomePage() {
     </section>
   </main>;
 }
+
 
