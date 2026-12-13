@@ -13,6 +13,7 @@ Updated: 2026-12-13
 - Next.js 16 / React 19 migration, ESLint, GitHub Actions quality workflow, keyboard skip navigation, focus styles, reduced-motion support.
 - Refined responsive course catalog and roadmap layouts, with a polished course hero, readable lesson list, mobile stacking, and a branded editor loading state. Course progress keys and account links preserve the selected course when lesson slugs overlap; profile names are editable.
 - Python lesson simulations now use concept-specific visual models for all 26 lessons. DSA visualizations distinguish tree edges, graph paths, linked-list pointers, tries, deques, and 2D array coordinates. Python execution workers stop after eight seconds and cap captured output.
+- The dashboard merges signed-in profile and cloud progress with device progress, keeps search results course-specific, and uses a persistent mobile navigation bar. Styled dashboard links no longer inherit browser underlines accidentally.
 
 ## External activation still required
 
@@ -37,4 +38,5 @@ Never prefix Groq, Stripe, webhook, or Supabase service-role secrets with `NEXT_
 - `npm run lint` — passes after the course routing, simulation, profile, and execution-safety changes.
 - `npm run build` — passes after the course routing, simulation, profile, and execution-safety changes.
 - `npm audit --audit-level=high` — 0 vulnerabilities.
-- Local production server — [http://localhost:3000](http://localhost:3000); homepage, authentication, all three course roadmaps, Python and DSA lessons, practice, projects, and Premium routes return HTTP 200.
+- Local production server — [http://localhost:3000](http://localhost:3000); all 75 Python, Data Structures, and Problem Solving lesson routes plus 13 core routes returned successful HTTP responses.
+- Browser checks — dashboard search/navigation, Python quick check and runner, DSA traversal runner, project output/checkpoints, authentication and Premium layouts.
