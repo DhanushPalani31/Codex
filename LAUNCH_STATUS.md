@@ -5,6 +5,7 @@ Updated: 2026-12-13
 ## Implemented in the repository
 
 - Python Foundations: 26 lessons with concept steps, quick checks, and coding exercises.
+- Data Structures and Problem Solving: complete 31-topic and 18-topic curricula. Every topic has an individual explanation, step-through visual simulation, runnable Python example, and concept check.
 - DSA labs: arrays, linked lists, BST insert/search and traversals, graph BFS/DFS, hash tables, heaps, tries, recursion, two pointers, sliding windows, greedy, backtracking, and dynamic programming.
 - DSA practice: 12 runnable Python problems across core data structures and algorithm patterns.
 - Browser Python runtime, guided projects, local progress, account pages, Supabase cloud progress support, and a learner portfolio.
@@ -23,8 +24,8 @@ Never prefix Groq, Stripe, webhook, or Supabase service-role secrets with `NEXT_
 
 ## Remaining product scope
 
-- The Python Foundations course has 26 interactive lessons. Data Structures and Problem Solving still have roadmap outlines and selected labs rather than a complete lesson for every one of their planned 31 and 18 topics.
-- Concept simulations cover each Python Foundations lesson and selected DSA structures/algorithms. DSA does not yet have an individual rich simulation for every roadmap subtopic.
+- The Python Foundations course has 26 interactive lessons; Data Structures has 31; Problem Solving has 18. The roadmap pages now link every topic to its own learning workspace and simulation.
+- Visuals are purpose-built by concept family and support stepping through the topic’s learning states; a dedicated bespoke animated scene for every subtopic remains an opportunity for future polish.
 - The portfolio currently displays the signed-in learner’s saved projects privately; public shareable portfolio pages are not implemented.
 - Accessibility changes are a baseline. A full manual screen-reader, keyboard, contrast, and assistive-technology review remains.
 - CI, lint, production build, and dependency audit are set up. Production deployment, monitoring, and product analytics remain unconfigured.
