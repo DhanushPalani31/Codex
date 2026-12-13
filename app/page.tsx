@@ -14,8 +14,8 @@ type SavedProgress={updatedAt?:string;exerciseDone?:boolean;complete?:boolean;st
 type DashboardLesson={slug:string;title:string;summary:string;href:string;courseSlug:string;key:string};
 const dashboardLessons:DashboardLesson[]=[
  ...pythonLessons.map(lesson=>({slug:lesson.slug,title:lesson.title,summary:lesson.summary,href:`/learn/${lesson.slug}`,courseSlug:"python-foundations",key:`codemotion:${lesson.slug}`})),
- ...dsaLessons.map(lesson=>({slug:lesson.slug,title:lesson.title,summary:lesson.summary,href:`/curriculum/${lesson.slug}`,courseSlug:"data-structures",key:`codemotion:curriculum:${lesson.slug}`})),
- ...problemLessons.map(lesson=>({slug:lesson.slug,title:lesson.title,summary:lesson.summary,href:`/curriculum/${lesson.slug}`,courseSlug:"problem-solving",key:`codemotion:curriculum:${lesson.slug}`}))
+ ...dsaLessons.map(lesson=>({slug:lesson.slug,title:lesson.title,summary:lesson.summary,href:`/curriculum/${lesson.slug}`,courseSlug:"data-structures",key:`codemotion:curriculum:data-structures:${lesson.slug}`})),
+ ...problemLessons.map(lesson=>({slug:lesson.slug,title:lesson.title,summary:lesson.summary,href:`/curriculum/${lesson.slug}?course=problem-solving`,courseSlug:"problem-solving",key:`codemotion:curriculum:problem-solving:${lesson.slug}`}))
 ];
 const searchIndex:DashboardLesson[]=[...dashboardLessons,
  {slug:"number-guessing",title:"Number detective",summary:"Build a number guessing game with conditions and user input.",href:"/projects/number-guessing",courseSlug:"projects",key:"project:number-guessing"},

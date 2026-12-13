@@ -5,13 +5,14 @@ Updated: 2026-12-13
 ## Implemented in the repository
 
 - Python Foundations: 26 lessons with concept steps, quick checks, and coding exercises.
-- Data Structures and Problem Solving: complete 31-topic and 18-topic curricula. Every topic has an individual explanation, step-through visual simulation, runnable Python example, and concept check; example execution is being verified across the full catalog.
+- Data Structures and Problem Solving: complete 31-topic and 18-topic curricula. Every topic has an individual explanation, step-through visual simulation, runnable Python example, and concept check. All 75 curriculum examples were executed and checked for output, answer, and focus coverage.
 - DSA labs: arrays, linked lists, BST insert/search and traversals, graph BFS/DFS, hash tables, heaps, tries, recursion, two pointers, sliding windows, greedy, backtracking, and dynamic programming.
 - DSA practice: 12 runnable Python problems across core data structures and algorithm patterns.
 - Browser Python runtime, guided projects, local progress, account pages, Supabase cloud progress support, and a learner portfolio.
 - Email/password sign-up, sign-in, password recovery, contextual Groq tutor endpoint, Stripe Checkout/webhook/billing portal, premium entitlement checks. Google sign-in is postponed.
 - Next.js 16 / React 19 migration, ESLint, GitHub Actions quality workflow, keyboard skip navigation, focus styles, reduced-motion support.
-- Refined responsive course catalog and roadmap layouts, with a polished course hero, readable lesson list, mobile stacking, and a branded editor loading state.
+- Refined responsive course catalog and roadmap layouts, with a polished course hero, readable lesson list, mobile stacking, and a branded editor loading state. Course progress keys and account links preserve the selected course when lesson slugs overlap; profile names are editable.
+- Python lesson simulations now use concept-specific visual models for all 26 lessons. DSA visualizations distinguish tree edges, graph paths, linked-list pointers, tries, deques, and 2D array coordinates. Python execution workers stop after eight seconds and cap captured output.
 
 ## External activation still required
 
@@ -33,7 +34,7 @@ Never prefix Groq, Stripe, webhook, or Supabase service-role secrets with `NEXT_
 
 ## Local verification
 
-- `npm run lint` — passes.
-- `npm run build` — passes.
+- `npm run lint` — passes after the course routing, simulation, profile, and execution-safety changes.
+- `npm run build` — passes after the course routing, simulation, profile, and execution-safety changes.
 - `npm audit --audit-level=high` — 0 vulnerabilities.
 - Local production server — [http://localhost:3000](http://localhost:3000); homepage, authentication, all three course roadmaps, Python and DSA lessons, practice, projects, and Premium routes return HTTP 200.
