@@ -15,7 +15,7 @@ Updated: 2026-12-13
 
 ## External activation still required
 
-1. **Supabase schema and access:** Applied to the free Supabase project. Six app tables and three course records are present. Course seed includes all 26 Python, 31 Data Structures, and 18 Problem Solving lessons. The app migration now includes SQL grants alongside row-level security policies; the public API read was checked after grants.
+1. **Supabase schema and access:** Applied to the free Supabase project. Six app tables and three course records are present. All 75 lesson rows were seeded and verified: Python Foundations 26, Data Structures 31, and Problem Solving 18. The migration includes SQL grants alongside row-level security policies; public API access was checked after grants.
 2. **Email/password authentication:** Email sign-up, sign-in, forgot-password email, and password reset are implemented. Google sign-in is postponed and no longer appears in the UI. Supabase local Site URL and `/auth/callback` redirect are configured; add production URLs before launch.
 3. **Enable AI tutoring:** Set `GROQ_API_KEY` on the server. The endpoint requires a signed-in active Premium member.
 4. **Enable subscriptions:** Create a recurring Stripe price; set `STRIPE_SECRET_KEY`, `STRIPE_PRICE_ID`, `STRIPE_WEBHOOK_SECRET`, `SUPABASE_SERVICE_ROLE_KEY`, and `NEXT_PUBLIC_APP_URL`. Configure the webhook to send subscription created/updated/deleted and Checkout completion events to `/api/billing/webhook`.
@@ -36,4 +36,4 @@ Never prefix Groq, Stripe, webhook, or Supabase service-role secrets with `NEXT_
 - `npm run lint` — passes.
 - `npm run build` — passes.
 - `npm audit --audit-level=high` — 0 vulnerabilities.
-- Local production server — [http://localhost:3000](http://localhost:3000); homepage, authentication, course, lesson, lab, practice, project, and premium routes return HTTP 200.
+- Local production server — [http://localhost:3002](http://localhost:3002); homepage, authentication, all three course roadmaps, Python and DSA lessons, practice, projects, and Premium routes return HTTP 200.
