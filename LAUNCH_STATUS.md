@@ -11,6 +11,7 @@ Updated: 2026-12-13
 - Browser Python runtime, guided projects, local progress, account pages, Supabase cloud progress support, and a learner portfolio.
 - Email and Google OAuth flows, contextual Groq tutor endpoint, Stripe Checkout/webhook/billing portal, premium entitlement checks.
 - Next.js 16 / React 19 migration, ESLint, GitHub Actions quality workflow, keyboard skip navigation, focus styles, reduced-motion support.
+- Refined responsive course catalog and roadmap layouts, with a polished course hero, readable lesson list, mobile stacking, and a branded editor loading state.
 
 ## External activation still required
 
