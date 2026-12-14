@@ -22,7 +22,7 @@ Help a beginner build a correct mental model, explain how code follows from it, 
 
 ## Applied course coverage
 
-`lib/lesson-theory.ts` contains a tailored model, misconception, and transfer prompt for every current lesson slug across Python Foundations, Data Structures, and Problem Solving (75 lessons total). `components/lesson-theory.tsx` presents the shared structure; each lesson supplies its own code as the worked example. The lesson-specific interactive simulation, existing conceptual explanation, quick check, and coding task remain part of the learning sequence.
+`lib/lesson-theory.ts` contains a tailored model, misconception, and transfer prompt for every current lesson slug across Python Foundations, Data Structures, and Problem Solving (83 lessons total). `components/lesson-theory.tsx` presents the shared structure; each lesson supplies its own code as the worked example. The lesson-specific interactive simulation, existing conceptual explanation, quick check, and coding task remain part of the learning sequence.
 
 When adding a lesson, add a `lessonTheory` entry with these three fields. Check that the mental model defines the concept accurately, the misconception is actually plausible for that topic, and the transfer prompt requires reasoning in a changed or fresh case. Avoid copying the same analogy across unrelated topics.
 

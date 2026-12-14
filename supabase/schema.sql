@@ -198,6 +198,14 @@ from public.courses c join (values
  ('problem-solving','recursion-fundamentals','Recursion fundamentals','Solve a problem by reducing it to a smaller version of itself.',15),
  ('problem-solving','backtracking','Backtracking and search trees','Explore a choice, undo it when it fails, and try the next option.',16),
  ('problem-solving','greedy-choice','Greedy algorithms','Make a locally best choice and prove it leads to a global optimum.',17),
- ('problem-solving','dynamic-programming','Dynamic programming and memoization','Store overlapping subproblem results instead of recomputing them.',18)
+ ('problem-solving','dynamic-programming','Dynamic programming and memoization','Store overlapping subproblem results instead of recomputing them.',18),
+ ('problem-solving','minimum-spanning-tree','Minimum spanning trees','Connect every vertex at minimum total edge cost without creating cycles.',19),
+ ('problem-solving','strongly-connected-components','Strongly connected components','Group directed-graph vertices that can all reach one another.',20),
+ ('problem-solving','fenwick-trees','Fenwick trees for prefix sums','Update one value and query a prefix sum in logarithmic time.',21),
+ ('problem-solving','segment-trees','Segment trees for range queries','Answer and update ranges by combining summaries stored over an interval tree.',22),
+ ('problem-solving','monotonic-stack','Monotonic stacks','Find next greater or smaller values by keeping a stack ordered by value.',23),
+ ('problem-solving','string-matching-kmp','KMP string matching','Search for a pattern without rechecking text characters already known to match.',24),
+ ('problem-solving','bit-manipulation','Bit manipulation patterns','Use binary representations and bitwise operations for compact state and fast tests.',25),
+ ('problem-solving','number-theory-for-coding','Number theory for coding','Apply divisibility, gcd, modular arithmetic, and prime sieves to algorithmic problems.',26)
 ) as v(course_slug,slug,title,summary,sort_order) on c.slug=v.course_slug
 on conflict (course_id,slug) do update set title=excluded.title,summary=excluded.summary,sort_order=excluded.sort_order,is_published=true;

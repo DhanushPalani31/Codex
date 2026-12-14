@@ -16,6 +16,8 @@ No programming experience is required. The first course introduces files, the ed
 
 Each lesson should include a clear goal, beginner-friendly explanation, a concept-specific visual simulation with step controls, a working Python example, a prediction or mental-model prompt, a quick check with explanation, and practice or a next step. Code execution should be isolated from the application UI. Saved progress should resume the learner's place.
 
+Each lesson also provides a three-step coding ladder (Easy, Medium, Hard), broadens its tests from typical to edge cases, asks learners to explain their reasoning, and schedules later retrieval practice. Mixed practice hides topic labels so learners must choose a strategy. Progress and feedback should expose where the learner is ready to move on and what needs review.
+
 ### Concept visualization
 
 The concept simulation explains the idea independently of code execution. It models states such as values moving into variables, scope frames, control flow, collections, references, recursion, or algorithm operations. Each step highlights what changed and why. Code execution visualization may additionally expose output, variables, and execution trace when supported.
@@ -26,7 +28,7 @@ The curriculum is organized into three guided tracks:
 
 1. Python Foundations — 26 lessons from computer basics and setup through syntax, core data types, control flow, functions, collections, files, errors, modules, OOP, testing, and projects.
 2. Data Structures — 31 lessons covering complexity foundations, arrays, linked lists, stacks, queues, hash tables, trees, heaps, tries, graphs, union-find, searching, sorting, and tradeoffs.
-3. Problem Solving — 18 lessons covering decomposition, constraints, examples, pseudocode, brute force, complexity, common array/search/sort patterns, recursion, backtracking, greedy methods, and dynamic programming.
+3. Problem Solving — 26 lessons covering decomposition, constraints, examples, pseudocode, brute force, complexity, common array/search/sort patterns, recursion, backtracking, greedy methods, dynamic programming, graph optimization, range-query trees, string matching, bit manipulation, and number theory.
 
 The live catalog and lesson records in `lib/python-lessons.ts` and `lib/curriculum.ts` define the detailed lesson titles and subtopics. Every curriculum lesson must have an explanation, visual steps, runnable example, and one answerable concept check.
 
@@ -63,7 +65,9 @@ Use a consistent, polished visual system based on the selected reference directi
 
 ## Acceptance criteria
 
-- All 75 planned Python, DSA, and problem-solving lessons are discoverable and have coherent lesson content.
+- All 83 planned Python, DSA, and problem-solving lessons are discoverable and have coherent lesson content.
+- Every lesson offers Easy, Medium, and Hard coding practice with multiple input checks, reflection, and a spaced-review schedule.
+- Mixed practice includes unlabeled problems that ask learners to choose and justify a strategy before revealing the worked approach.
 - Every example runs successfully and produces an illustrative result; quick-check answers match their choices.
 - Simulations can be stepped, replayed, and reset; focus and content update together.
 - Lesson progress persists locally and, when configured and signed in, syncs to the correct course lesson in Supabase.

@@ -4,7 +4,7 @@ import { dsaLessons, problemLessons } from "./curriculum";
 export const courses = [
   { slug: "python-foundations", title: "Python Foundations", level: "Beginner", lessons: pythonLessons.length, tone: "purple", description: "Build a strong mental model of Python, from values and variables to functions, files, and objects.", modules: pythonLessons.map((lesson) => lesson.title) },
   { slug: "data-structures", title: "Data Structures", level: "Intermediate", lessons: dsaLessons.length, tone: "blue", description: "Learn how data is organized and how to choose the right structure for a problem.", modules: dsaLessons.map(({title})=>title) },
-  { slug: "problem-solving", title: "Problem Solving", level: "Beginner", lessons: problemLessons.length, tone: "peach", description: "Turn unfamiliar problems into small, testable steps and improve your solutions.", modules: problemLessons.map(({title})=>title) }
+  { slug: "problem-solving", title: "Problem Solving", level: "Beginner to Advanced", lessons: problemLessons.length, tone: "peach", description: "Turn unfamiliar problems into small, testable steps and improve your solutions.", modules: problemLessons.map(({title})=>title) }
 ];
 
 export const variableLesson = {
